@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+        <div class="text-center mb-4">
+            <h2 class="text-2xl font-bold">Create New Project</h2>
+        </div>
+<form method="post" action="{% url 'create_project' %}">
+    {% csrf_token %}
+    <!-- เรียกใช้ field ทั้งหมดในฟอร์ม -->
+    {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% for error in field.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <div class="mt-4 text-center">
+        <button class="bg-black py-1 px-3 rounded-lg text-white" type="submit">Create Project</button>
+    </div>
+</form>
+
+</div>
+{% endblock %}

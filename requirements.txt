@@ -1,0 +1,7 @@
+django
+ipython
+numpy
+pandas
+matplotlib
+django-tailwind
+django-browser-reload
