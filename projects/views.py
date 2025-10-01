@@ -48,7 +48,6 @@ def ProjectDeleteView(request, pk):
     project.delete()
     response = HttpResponse(status=200)
     response['HX-Redirect'] = reverse('list_projects') 
-    
     return response
 
 

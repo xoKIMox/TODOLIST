@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+    <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold">My Profile</h2>
+    </div>
+
+    <div class="space-y-3 text-lg">
+        <p><strong>Username:</strong> {{ profile_user.username }}</p>
+        <p><strong>Email:</strong> {{ profile_user.email }}</p>
+        <p><strong>First Name:</strong> {{ profile_user.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ profile_user.last_name }}</p>
+        <p><strong>Date of Birth:</strong> {{ profile_user.dob|date:"d M Y" }}</p>
+    </div>
+
+    <div class="mt-9 text-center space-x-4">
+        <a href="{% url 'edit_profile' %}" class="bg-black py-2 px-5 rounded-lg text-white font-semibold hover:bg-gray-800">
+            Edit Profile
+        </a>
+        <a href="{% url 'password_change' %}" class="bg-red-700 py-2 px-5 rounded-lg text-white font-semibold hover:bg-red-800">
+        Change Password
+        </a>
+    </div>
+</div>
+{% endblock %}

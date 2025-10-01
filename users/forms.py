@@ -22,6 +22,13 @@ class UserUpdateForm(UserChangeForm): # Update
     class Meta:
         model = User
         fields = ['first_name', 'last_name','dob']
+
+        labels = {
+            'first_name': 'First Name',
+            'last_name': 'Last Name',
+            'dob': 'Date of Birth',
+        }
+        
         widgets = {
             'dob': forms.DateInput(attrs={'type': 'date'}),
         }
