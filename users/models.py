@@ -28,7 +28,9 @@ class UserManager(BaseUserManager):
 class User(AbstractUser):
     email = models.EmailField(max_length=255, unique=True)
     dob = models.DateField(null=True, blank=True)
+    avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
     objects = UserManager()
+    
 
     def __str__(self):
         return self.username

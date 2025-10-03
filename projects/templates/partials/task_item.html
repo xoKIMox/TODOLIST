@@ -1,0 +1,56 @@
+<tr id="task-{{ task.pk }}">
+  <td class="border border-gray-300 px-2 py-1 text-center">
+    <input type="checkbox"
+           hx-post="{% url 'toggle_task' task.pk %}"
+           hx-target="#task-{{ task.pk }}"
+           hx-swap="outerHTML"
+           {% if task.is_completed %}checked{% endif %}
+           class="h-4 w-4 text-blue-600">
+  </td>
+        <td class="border border-gray-300 px-2 py-1">
+          <span 
+              hx-get="{% url 'edit_task_field' task.pk 'task_title' %}"
+              hx-trigger="click"
+              hx-target="this"
+              hx-swap="outerHTML"
+              class="cursor-pointer font-normal">
+              {{ task.task_title|default:"_" }}
+          </span>
+        </td>
+        <td class="border border-gray-300 px-2 py-1">
+          <span 
+              hx-get="{% url 'edit_task_field' task.pk 'task_description' %}" 
+              hx-trigger="click" 
+              hx-target="this" 
+              hx-swap="outerHTML"
+              class="cursor-pointer text-gray-600">
+              {{ task.task_description|default:"_" }}
+          </span>
+        </td>
+        <td class="border border-gray-300 px-2 py-1">
+          <span 
+              hx-get="{% url 'edit_task_field' task.pk 'priority_level' %}"
+              hx-trigger="click"
+              hx-target="this"
+              hx-swap="outerHTML"
+              class="cursor-pointer">
+              {{ task.get_priority_level_display }}
+          </span>
+        </td>
+        <td class="border border-gray-300 px-2 py-1">
+          <span 
+              hx-get="{% url 'edit_task_field' task.pk 'task_due_date' %}"
+              hx-trigger="click"
+              hx-target="this"
+              hx-swap="outerHTML"
+              class="cursor-pointer">
+              {{ task.task_due_date|default:"Add Date" }}
+          </span>
+        </td>
+  <td class="border border-gray-300 px-2 py-1 text-center">
+    <form method="post" action="{% url 'delete_task' task.pk %}">
+      {% csrf_token %}
+      <button type="submit">🗑</button>
+    </form>
+  </td>
+</tr>
